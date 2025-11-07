@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #faf8ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 48px;
+    color: #776e65;
+    margin-bottom: 10px;
+}
+
+.target {
+    color: #f59563;
+    font-weight: bold;
+}
+
+.score-container {
+    background-color: #bbada0;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 20px;
+    margin: 15px 0;
+    display: inline-block;
+}
+
+.game-board {
+    width: 360px;
+    height: 360px;
+    background-color: #bbada0;
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 auto;
+}
+
+.game-cell {
+    background-color: #cdc1b4;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 数字方块背景图（覆盖整个单元格） */
+.game-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8; /* 背景图透明度，可调整 */
+    z-index: 0;
+}
+
+/* 数字文字层级（在背景图上方） */
+.game-cell span {
+    position: relative;
+    z-index: 1;
+}
+
+/* 游戏结束/获胜弹窗 */
+.game-over, .game-win {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 32px;
+    display: none;
+}
+
+.game-over p, .game-win p {
+    margin: 15px 0;
+}
+
+.sy{
+	font-weight:bold;
+	background-color: white; /* 白色背景 */
+	padding: 4px 8px; /* 增加内边距，让文字和背景更协调 */
+	color: black; /* 文字设为黑色，避免和白色背景冲突 */
+	border-radius: 4px; /* 可选：圆角优化样式 */
+}
+
+.pg{
+	background-color: white; /* 白色背景 */
+	padding: 4px 8px; /* 增加内边距，让文字和背景更协调 */
+	border-radius: 4px; /* 可选：圆角优化样式 */
+	color: #ff4444;
+	font-size: 24px; 
+	font-weight: bold; 
+	margin-top: 20px; 
+}
+
+/* 假设游戏结束弹窗的类名是.game-over-modal */
+.game-over {
+  position: fixed; /* 固定在页面上方 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* 确保弹窗在最上层 */
+}
+
+/* 遮罩层（模糊背景） */
+.game-over::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* 半透明黑色遮罩 */
+  backdrop-filter: blur(8px); /* 模糊背景内容 */
+  z-index: -1; /* 遮罩在弹窗内容下方 */
+}
+
+button {
+    padding: 10px 25px;
+    font-size: 20px;
+    background-color: #f59563;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #e78a5e;
+}
